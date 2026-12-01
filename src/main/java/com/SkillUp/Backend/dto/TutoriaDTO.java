@@ -54,10 +54,34 @@ public class TutoriaDTO {
         );
     }
 
+    /*
     public Tutoria toEntity() {
         Tutoria tutoria = new Tutoria(idPerfilTutor, idMateria, titulo, fecha, horaInicio,
                 duracionMinutos, cupos, precio, modalidad);
         tutoria.setFoto(foto);
+        return tutoria;
+    }*/
+    public Tutoria toEntity() {
+
+        // Normalizar modalidad para que coincida con el ENUM de MySQL
+        String modalidadNormalizada = modalidad == null
+                ? null
+                : modalidad.trim().toUpperCase(java.util.Locale.ROOT);
+
+        Tutoria tutoria = new Tutoria(
+                idPerfilTutor,
+                idMateria,
+                titulo,
+                fecha,
+                horaInicio,
+                duracionMinutos,
+                cupos,
+                precio,
+                modalidadNormalizada
+        );
+
+        tutoria.setFoto(foto);
+
         return tutoria;
     }
 
