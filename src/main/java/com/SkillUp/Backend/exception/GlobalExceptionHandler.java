@@ -11,9 +11,13 @@ import org.springframework.web.server.ResponseStatusException;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+    private static final Logger log =
+            LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     // Maneja errores cuando un recurso no existe,
     // o cuando se lanza un ResponseStatusException.
@@ -61,10 +65,13 @@ public class GlobalExceptionHandler {
     }
 
     // Maneja cualquier excepción no contemplada
-    // por los métodos anteriores.
+// por los métodos anteriores.
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> manejarErrorGeneral(
             Exception ex) {
+
+        // Registra el error completo en los logs de Render
+        log.error("Error inesperado en el backend de SkillUp", ex);
 
         Map<String, Object> respuesta = new HashMap<>();
 
